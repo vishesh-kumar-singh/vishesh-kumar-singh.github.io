@@ -549,6 +549,7 @@ h2 {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
+    gap: 1.5rem;
     margin-bottom: 0.5rem;
 }
 
@@ -562,6 +563,44 @@ h2 {
     font-size: 0.9rem;
     color: #666;
     font-style: italic;
+    text-align: right;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.oral-badge {
+    display: inline-block;
+    font-style: normal;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--secondary-color);
+    background: rgba(150, 26, 21, 0.1);
+    border: 1px solid rgba(150, 26, 21, 0.25);
+    padding: 0.12rem 0.5rem;
+    border-radius: 9999px;
+    margin-left: 0.4rem;
+    vertical-align: middle;
+}
+
+[data-theme="dark"] .oral-badge {
+    color: var(--primary-color);
+    background: rgba(0, 255, 255, 0.12);
+    border-color: rgba(0, 255, 255, 0.35);
+    text-shadow: none;
+}
+
+@media (max-width: 768px) {
+    .project-header {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .project-meta {
+        text-align: left;
+        white-space: normal;
+    }
 }
 
 .project-links a {
