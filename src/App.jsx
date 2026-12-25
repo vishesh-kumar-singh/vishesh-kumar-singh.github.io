@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useMemo, useState } from 'react';
 import * as THREE from 'three';
-import { motion, useScroll, useTransform, useSpring, useMotionValueEvent } from 'framer-motion';
+import { motion, useScroll, useTransform, useSpring, useMotionValueEvent, useReducedMotion } from 'framer-motion';
 import Lenis from 'lenis';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Points, PointMaterial, Html } from '@react-three/drei';
-import { Mail, FileText, Code2, User, ChevronRight, Brain, Cpu, Rocket, Terminal, Layers, Star, Award, Zap, Camera, X, Sparkles, Heart } from 'lucide-react';
+import { Mail, FileText, Code2, User, ChevronRight, Cpu, Rocket, Terminal, Layers, Star, Award, Zap, Camera, X, Sparkles, Heart } from 'lucide-react';
 import BlogPage from './BlogPage.jsx';
 import { renderInlineMarkdown } from './renderInlineMarkdown.jsx';
 import BlogsUniversePage from './BlogsUniversePage.jsx';
@@ -197,106 +197,6 @@ function CameraController({ scrollYProgress }) {
     camera.position.z = z;
   });
   return null;
-}
-
-// ==========================================
-// 2. Horizontal Timeline (Experience)
-// ==========================================
-const experiences = [
-  {
-    id: 1,
-    title: "Undergraduate Research Assistant",
-    meta: "Jul'26 – Present | MILAP Lab, IIT Kanpur",
-    submeta: "Prof. Sayak Ray Chowdhury",
-    icon: <Brain className="w-8 h-8 text-purple-400" />,
-    points: [
-      "Formulated Anytime-Valid sequential tests to improve the efficiency of test-time alignment within the BoN framework, providing provable error guarantees for early stopping criteria.",
-      "Paper submitted to ICLR 2027."
-    ]
-  },
-  {
-    id: 2,
-    title: "Research Intern (SURGE Program)",
-    meta: "May'26 – Jul'26 | MILAP Lab, IIT Kanpur",
-    submeta: "Prof. Sayak Ray Chowdhury",
-    icon: <Cpu className="w-8 h-8 text-blue-400" />,
-    points: [
-      "Exploited Best-of-N (BoN) strategies for test-time alignment in LLMs as an alternative to standard RLHF pipelines. Invented Reward Weighted Self Consistency improving performance over standard BoN by up to 10% and SPRT-RWSC for early stopping of candidates generation reducing budgets by up to 65%."
-    ]
-  },
-  {
-    id: 3,
-    title: "Reinforcement Learning Research Intern",
-    meta: "Jun'26 – Aug'26 | Wadhwani School of AI & Intelligent Systems, IIT Kanpur",
-    submeta: "Prof. Shakti Singh Gupta",
-    icon: <Rocket className="w-8 h-8 text-emerald-400" />,
-    points: [
-      "Integrated missing NERO robot support in Robosuite for data collection to train baseline imitation learning policy. Implementing the Beyond Action Residuals framework in simulation using Robosuite for AgileX NERO arm. Handling the Sim-to-Real transition from trained simulation-based policy to the real NERO hardware."
-    ]
-  },
-  {
-    id: 4,
-    title: "Coordinator",
-    meta: "April'26 - Present | Brain and Cognitive Science Club, IIT Kanpur",
-    icon: <User className="w-8 h-8 text-orange-400" />,
-    points: [
-      "Leading a team of 30 secretaries for participation in competitions and handling events. Leading 1 competition (AIMO-Interpretability Challenge, NeurIPS 2026) with a total of 10 team members and managing a research project with 8 secretaries on the team."
-    ]
-  }
-];
-
-function ExperienceTimeline() {
-  const targetRef = useRef(null);
-  const { scrollYProgress } = useScroll({ target: targetRef });
-  const x = useTransform(scrollYProgress, [0, 1], ["0%", "-75%"]);
-
-  return (
-    <section ref={targetRef} className="relative h-[400vh] z-10 pointer-events-none">
-      <div className="sticky top-0 flex h-screen w-full items-center overflow-hidden pointer-events-auto">
-        
-        {/* Glowing connecting line */}
-        <div className="absolute top-1/2 left-0 w-full h-1 bg-slate-800 -translate-y-1/2 z-0">
-          <motion.div 
-            className="h-full bg-gradient-to-r from-blue-500 via-purple-500 to-emerald-500 shadow-[0_0_20px_rgba(139,92,246,0.8)]"
-            style={{ scaleX: scrollYProgress, transformOrigin: 'left' }}
-          />
-        </div>
-
-        <motion.div style={{ x }} className="flex gap-24 px-[20vw] relative z-20 items-center h-full">
-          {experiences.map((exp) => (
-            <motion.div 
-              key={exp.id} 
-              initial={{ rotateX: 90, opacity: 0, scale: 0.8 }}
-              whileInView={{ rotateX: 0, opacity: 1, scale: 1 }}
-              viewport={{ rootMargin: "-20%" }}
-              transition={{ duration: 0.6, type: "spring", bounce: 0.4 }}
-              className="relative group w-[80vw] md:w-[45vw] lg:w-[35vw] flex-shrink-0 perspective-[1000px]"
-            >
-              <div className="absolute -inset-4 bg-gradient-to-br from-blue-500/20 to-purple-600/20 rounded-3xl blur-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-              
-              <div className="relative h-full bg-[#0a0a0a]/80 backdrop-blur-2xl border-2 border-slate-700/50 rounded-3xl p-8 md:p-10 shadow-2xl transition-transform duration-500 group-hover:-translate-y-2">
-                <div className="absolute -top-6 left-1/2 -translate-x-1/2 bg-slate-900 border-2 border-slate-700 p-3 rounded-full shadow-[0_0_20px_rgba(0,0,0,0.5)]">
-                  {exp.icon}
-                </div>
-                <h3 className="text-3xl font-black text-white mt-6 mb-2">{exp.title}</h3>
-                <p className="text-purple-400 font-mono text-xs mb-8 tracking-wider uppercase">{exp.meta}</p>
-                <div className="text-slate-300 leading-relaxed text-sm md:text-base text-justify space-y-4 font-light">
-                  {exp.points.map((pt, i) => (
-                    <p key={i}>
-                      {pt.includes("Paper submitted") || pt.includes("exceeded") || pt.includes("Mean Score") ? 
-                        <strong className="text-emerald-400 font-medium">{pt}</strong> : 
-                        pt
-                      }
-                    </p>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
-      </div>
-    </section>
-  );
 }
 
 function TerminalIntro() {
@@ -669,27 +569,151 @@ function FloatingAchievements() {
 const rawImages = import.meta.glob('/public/Gallery/*.{jpg,jpeg,png,webp,gif,JPG,JPEG,PNG,WEBP,GIF}');
 const galleryImages = Object.keys(rawImages).map(path => path.replace('/public', ''));
 
-function GallerySection() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [previewImages, setPreviewImages] = useState([]);
-  
-  useEffect(() => {
-    // Pick 8 random images for a beautiful masonry layout
-    const randomSubset = [...galleryImages].sort(() => 0.5 - Math.random()).slice(0, 8);
-    setPreviewImages(randomSubset);
-  }, []);
+// Photos hung on sagging strings with clothespins, in several rows.
+// A string is a symmetric quadratic curve, so a clip at fraction t of the
+// width sits at height y0 + 4 * sag * t * (1 - t).
+const STRING_TOP = 14;   // px, height of the string at its two ends
+const STRING_SAG = 34;   // px, extra drop at the middle of the string
 
-  // Ensure Lenis scroll is paused when modal opens
+function stringY(t) {
+  return STRING_TOP + 4 * STRING_SAG * t * (1 - t);
+}
+
+// Stable pseudo-random value per photo, so tilts don't jump on re-render.
+function seeded(i, salt) {
+  const x = Math.sin(i * 12.9898 + salt * 78.233) * 43758.5453;
+  return x - Math.floor(x);
+}
+
+function usePhotosPerString() {
+  const get = () => (typeof window === 'undefined' ? 5 : window.innerWidth < 640 ? 3 : window.innerWidth < 1024 ? 4 : window.innerWidth < 1536 ? 5 : 6);
+  const [perString, setPerString] = useState(get);
   useEffect(() => {
-    if (isModalOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'auto';
-    }
-  }, [isModalOpen]);
+    const onResize = () => setPerString(get());
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+  return perString;
+}
+
+function Clothespin() {
+  return (
+    <div className="absolute left-1/2 -top-4 -translate-x-1/2 z-10 flex gap-[1px] drop-shadow-[0_2px_2px_rgba(0,0,0,0.6)]" aria-hidden="true">
+      <div className="w-[6px] h-7 rounded-[2px] bg-gradient-to-b from-[#d9b07a] to-[#a87a45]" />
+      <div className="w-[6px] h-7 rounded-[2px] bg-gradient-to-b from-[#cfa36b] to-[#9b6e3b]" />
+      <div className="absolute left-1/2 top-3 -translate-x-1/2 w-[15px] h-[3px] rounded-full bg-slate-400/90" />
+    </div>
+  );
+}
+
+function PhotoString({ photos, rowIndex, startIndex, onOpen }) {
+  const reduceMotion = useReducedMotion();
+  const n = photos.length;
+  // Lights sit between the photos and just inside both screen edges
+  const bulbs = Array.from({ length: n + 1 }, (_, k) => Math.min(Math.max(k / n, 0.01), 0.99));
 
   return (
-    <div className={`relative w-full py-32 px-4 bg-transparent border-t border-slate-800/50 ${isModalOpen ? 'z-50' : 'z-20'}`}>
+    <div className="relative w-full h-[190px] sm:h-[290px] md:h-[330px]">
+      {/* The string */}
+      <svg className="absolute inset-x-0 top-0 w-full h-[100px] overflow-visible" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+        <path
+          d={`M 0 ${STRING_TOP} Q 500 ${STRING_TOP + 2 * STRING_SAG} 1000 ${STRING_TOP}`}
+          fill="none"
+          stroke="#c9b79c"
+          strokeOpacity="0.55"
+          strokeWidth="1.6"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+
+      {/* Fairy lights between the photos */}
+      {bulbs.map((t, k) => (
+        <span
+          key={`bulb-${k}`}
+          aria-hidden="true"
+          className="fairy-bulb absolute w-[7px] h-[7px] rounded-full -translate-x-1/2"
+          style={{ left: `${t * 100}%`, top: stringY(t) - 1, animationDelay: `${(k + rowIndex) * 0.45}s` }}
+        />
+      ))}
+
+      {photos.map((src, i) => {
+        const t = (i + 0.5) / n;
+        const idx = startIndex + i;
+        const tilt = (seeded(idx, 1) - 0.5) * 9;          // -4.5° .. 4.5°
+        const swayTime = 4 + seeded(idx, 2) * 3;          // 4s .. 7s
+        return (
+          <div
+            key={src}
+            className="absolute -translate-x-1/2"
+            style={{ left: `${t * 100}%`, top: stringY(t) + 6 }}
+          >
+            <motion.button
+              type="button"
+              onClick={() => onOpen(src)}
+              aria-label="Enlarge photo"
+              initial={{ opacity: 0, y: -24, rotate: tilt }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-10%' }}
+              animate={reduceMotion ? { rotate: tilt } : { rotate: [tilt, tilt + 2.2, tilt - 1.2, tilt] }}
+              transition={{
+                opacity: { duration: 0.6, delay: i * 0.08 + rowIndex * 0.15 },
+                y: { type: 'spring', damping: 12, stiffness: 120, delay: i * 0.08 + rowIndex * 0.15 },
+                rotate: reduceMotion ? { duration: 0 } : { duration: swayTime, repeat: Infinity, ease: 'easeInOut' },
+              }}
+              whileHover={{ rotate: 0, scale: 1.08, zIndex: 30 }}
+              style={{ transformOrigin: '50% 0%' }}
+              className="relative block bg-[#f6f1e7] p-1.5 pb-6 sm:p-2 sm:pb-8 shadow-[0_12px_25px_rgba(0,0,0,0.55)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
+            >
+              <Clothespin />
+              <img
+                src={src}
+                alt="Moment from the gallery"
+                loading="lazy"
+                className="block w-[92px] h-[112px] sm:w-[130px] sm:h-[160px] md:w-[160px] md:h-[195px] object-cover"
+              />
+            </motion.button>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function PhotoStrings({ images, onOpen }) {
+  const perString = usePhotosPerString();
+  const shown = images;
+  const rows = [];
+  for (let i = 0; i < shown.length; i += perString) rows.push(shown.slice(i, i + perString));
+
+  return (
+    <div className="relative mb-16 space-y-2 sm:space-y-4">
+      {rows.map((photos, r) => (
+        <PhotoString key={r} photos={photos} rowIndex={r} startIndex={r * perString} onOpen={onOpen} />
+      ))}
+    </div>
+  );
+}
+
+function GallerySection() {
+  const [photos, setPhotos] = useState([]);
+  const [openPhoto, setOpenPhoto] = useState(null);
+
+  useEffect(() => {
+    // Every photo in public/Gallery, in a fresh order on each visit
+    setPhotos([...galleryImages].sort(() => 0.5 - Math.random()));
+  }, []);
+
+  // Lock page scroll and allow Escape to close while a photo is enlarged
+  useEffect(() => {
+    document.body.style.overflow = openPhoto ? 'hidden' : 'auto';
+    if (!openPhoto) return;
+    const onKey = (e) => { if (e.key === 'Escape') setOpenPhoto(null); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [openPhoto]);
+
+  return (
+    <div className={`relative w-full py-32 px-4 bg-transparent border-t border-slate-800/50 ${openPhoto ? 'z-50' : 'z-20'}`}>
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <div className="flex justify-center items-center gap-4 mb-4">
@@ -700,86 +724,38 @@ function GallerySection() {
           </div>
           <p className="text-xl text-slate-400 font-mono">Moments captured along the journey</p>
         </div>
-
-        {/* Pinterest-style Masonry Preview (Guarantees zero cropping and no awkward grid holes) */}
-        <div className="columns-2 md:columns-4 gap-4 space-y-4 mb-12">
-          {previewImages.map((src, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-10%" }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="break-inside-avoid relative rounded-3xl overflow-hidden group cursor-pointer"
-              onClick={() => setIsModalOpen(true)}
-            >
-              <img 
-                src={src} 
-                alt="Gallery preview" 
-                className="w-full h-auto rounded-3xl transform transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-all duration-500 flex items-center justify-center rounded-3xl">
-                 {i === 0 && <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-white font-bold tracking-widest uppercase shadow-black drop-shadow-md">View Gallery</span>}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        <div className="flex justify-center">
-          <button 
-            onClick={() => setIsModalOpen(true)}
-            className="group relative px-8 py-4 bg-[#0a0a0a] overflow-hidden rounded-full font-bold text-lg text-white border border-rose-500/50 hover:border-rose-400 transition-all shadow-[0_0_20px_rgba(244,63,94,0.1)] hover:shadow-[0_0_30px_rgba(244,63,94,0.3)]"
-          >
-            <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-rose-500/20 to-orange-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-            <span className="relative flex items-center gap-2">
-              Explore Full Gallery <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </span>
-          </button>
-        </div>
       </div>
 
-      {/* Fullscreen Gallery Modal */}
-      {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-8 bg-black/95 backdrop-blur-3xl">
-          <motion.div 
-            initial={{ opacity: 0, y: 100, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 100, scale: 0.95 }}
-            transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="relative w-full max-w-7xl h-full bg-[#050505] rounded-3xl border border-slate-800 overflow-hidden flex flex-col shadow-2xl"
+      {/* Photos hung on strings with clips, running edge to edge across the screen */}
+      <div className="-mx-4" style={{ overflowX: 'clip' }}>
+        <PhotoStrings images={photos} onOpen={setOpenPhoto} />
+      </div>
+
+      {/* Single enlarged photo */}
+      {openPhoto && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-10 bg-black/90 backdrop-blur-xl cursor-zoom-out"
+          onClick={() => setOpenPhoto(null)}
+          role="dialog"
+          aria-modal="true"
+        >
+          <motion.img
+            key={openPhoto}
+            src={openPhoto}
+            alt="Moment from the gallery"
+            initial={{ opacity: 0, scale: 0.92 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ type: 'spring', damping: 24, stiffness: 220 }}
+            className="max-w-full max-h-full object-contain bg-[#f6f1e7] p-2 pb-8 md:p-3 md:pb-12 shadow-2xl"
+          />
+          <button
+            type="button"
+            onClick={() => setOpenPhoto(null)}
+            aria-label="Close photo"
+            className="absolute top-5 right-5 p-3 rounded-full bg-slate-900/80 hover:bg-rose-500 hover:text-white text-slate-300 transition-colors"
           >
-            <div className="flex justify-between items-center p-6 border-b border-slate-800 bg-[#0a0a0a]/80 backdrop-blur-md sticky top-0 z-10">
-              <h3 className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-rose-400 to-orange-400">All Captures</h3>
-              <button 
-                onClick={() => setIsModalOpen(false)}
-                className="p-3 rounded-full bg-slate-900 hover:bg-rose-500 hover:text-white text-slate-400 transition-colors"
-              >
-                <X className="w-6 h-6" />
-              </button>
-            </div>
-            
-            <div className="overflow-y-auto p-4 md:p-8 custom-scrollbar" data-lenis-prevent="true">
-              <div className="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
-                {galleryImages.map((src, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: i * 0.03 }}
-                    className="break-inside-avoid relative rounded-xl overflow-hidden group mb-4"
-                  >
-                    <img 
-                      src={src} 
-                      alt={`Gallery item ${i}`}
-                      className="w-full h-auto rounded-xl object-cover transform transition-transform duration-500 group-hover:scale-105"
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-all duration-300 rounded-xl" />
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          </motion.div>
+            <X className="w-6 h-6" />
+          </button>
         </div>
       )}
     </div>
@@ -1013,12 +989,6 @@ function App() {
         </motion.div>
       </section>
 
-      {/* 2. Horizontal Timeline */}
-      <ExperienceTimeline />
-
-      {/* 3. Floating Achievements (Hall of Fame) */}
-      <FloatingAchievements />
-
       {/* 4. Personal Writings & Stories */}
       <WritingsSection 
         onOpenStory={(slug) => openStory(slug, false)} 
@@ -1029,6 +999,9 @@ function App() {
       <PinnedFragmentsBoard 
         onOpenUniverse={openUniverse} 
       />
+
+      {/* Floating Achievements (Hall of Fame) */}
+      <FloatingAchievements />
 
       {/* 5. Gallery Section */}
       <GallerySection />

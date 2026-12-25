@@ -39,3 +39,17 @@ strong, b {
   font-weight: 800;
   color: #ffffff;
 }
+
+/* Fairy lights on the Life in Frames strings */
+.fairy-bulb {
+  background: #ffd98a;
+  box-shadow: 0 0 6px 2px rgba(255, 196, 92, 0.75), 0 0 16px 4px rgba(255, 170, 60, 0.3);
+  animation: fairy-twinkle 3.2s ease-in-out infinite;
+}
+@keyframes fairy-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fairy-bulb { animation: none; }
+}
