@@ -6,13 +6,18 @@ date: "October 2026"
 category: "Neuromorphic AI"
 draft: false
 journal: "Neurocomputing"
+doi: "10.1016/j.neucom.2026.136126"
 bibtex: |
-  @article{Singh2026Mimicking,
-    author    = {Singh, Vishesh Kumar},
-    title     = {Mimicking Biological Memory Consolidation in Spiking Neural Networks},
-    journal   = {Neurocomputing},
-    year      = {2026},
-    note      = {Accepted, in production}
+  @article{KUMARSINGH2026136126,
+    title    = {Mimicking biological memory consolidation in spiking neural networks},
+    journal  = {Neurocomputing},
+    pages    = {136126},
+    year     = {2026},
+    issn     = {0925-2312},
+    doi      = {10.1016/j.neucom.2026.136126},
+    url      = {https://www.sciencedirect.com/science/article/pii/S0925231226035241},
+    author   = {Vishesh {Kumar Singh}},
+    keywords = {Spiking neural networks, Continual learning, Neuromorphic computing, Neuronal consolidation, Catastrophic forgetting}
   }
 tags:
   - Spiking Neural Networks
@@ -31,7 +36,7 @@ In cognitive science and machine learning, this tension is famously known as the
 
 While biological brains navigate this trade-off effortlessly through a multi-stage process called **memory consolidation** [@Frankland2005], modern artificial neural networks fail spectacularly at it. When a standard neural network is trained on Task A and then sequentially trained on Task B, the gradient updates for the new task indiscriminately overwrite the old synaptic weights. Within just a few iterations, performance on Task A plunges to near zero. This catastrophic failure mode is known as **Catastrophic Forgetting** [@McCloskey1989].
 
-In our paper, [**Mimicking Biological Memory Consolidation in Spiking Neural Networks** (Read PDF ↗)](blogs/images/snn_memory/MIMICKING-BIOLOGICAL_MEMORY_CONSOLIDATION_IN_SNNS.pdf) (accepted manuscript; © 2026, made available under the [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) license), we tackle this challenge in **Spiking Neural Networks (SNNs)**. We introduce a lightweight, bio-inspired mechanism called **P-Factor Consolidation** that creates permanent memory circuits ("engrams") using simple, local activity rules, requiring **no data replay buffers** and **no second-order gradient calculations**.
+In our paper, [**Mimicking Biological Memory Consolidation in Spiking Neural Networks** (Read PDF ↗)](blogs/images/snn_memory/MIMICKING-BIOLOGICAL_MEMORY_CONSOLIDATION_IN_SNNS.pdf) (accepted manuscript; © 2026, made available under the [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) license; published version: [doi:10.1016/j.neucom.2026.136126](https://doi.org/10.1016/j.neucom.2026.136126)), we tackle this challenge in **Spiking Neural Networks (SNNs)**. We introduce a lightweight, bio-inspired mechanism called **P-Factor Consolidation** that creates permanent memory circuits ("engrams") using simple, local activity rules, requiring **no data replay buffers** and **no second-order gradient calculations**.
 
 Here is the intuitive story of why standard methods break in spiking networks, how biology inspired our solution, and what our empirical findings reveal.
 
@@ -231,7 +236,8 @@ As neuromorphic hardware continues to scale, combining activity-driven structura
 > [!TIP]
 > **Full Research Manuscript & Resources**:
 > - 📄 [**Read the Full Paper (Hosted PDF ↗)**](blogs/images/snn_memory/MIMICKING-BIOLOGICAL_MEMORY_CONSOLIDATION_IN_SNNS.pdf): *Accepted manuscript (Neurocomputing). © 2026. This manuscript version is made available under the [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) license.*
+> - 📰 [**Published Version in Neurocomputing ↗**](https://doi.org/10.1016/j.neucom.2026.136126): *Version of record on ScienceDirect, doi:10.1016/j.neucom.2026.136126.*
 > - 💻 [**Source Code on GitHub ↗**](https://github.com/vishesh-kumar-singh/Mimicking-Biological-Memory-Consolidation-in-SNNs): *Complete PyTorch / SpikingJelly implementation and experimental scripts.*
 
 > [!NOTE]
-> **License notice:** © 2026. This manuscript version is made available under the [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) license. The paper has been accepted at *Elsevier Neurocomputing* and is in production; the final published version will be the version of record.
+> **License notice:** © 2026. This manuscript version is made available under the [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) license. Published version: *Neurocomputing* (2026), [doi:10.1016/j.neucom.2026.136126](https://doi.org/10.1016/j.neucom.2026.136126).
