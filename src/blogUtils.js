@@ -71,6 +71,9 @@ export function parseBlog(rawMarkdown) {
     content = match[2].trim();
   }
 
+  // Strip HTML comments (<!-- ... -->) from markdown content
+  content = content.replace(/<!--[\s\S]*?-->/g, '').trim();
+
   const metadata = {
     title: '',
     subtitle: '',

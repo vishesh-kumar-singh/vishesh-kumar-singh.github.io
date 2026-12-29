@@ -6,7 +6,7 @@ date: "October 2026"
 # location: "Heart"
 badge: "Personal Memoir"
 featured: true
-featuredQuote: "And yeah you really taught me to cry, that it is really okay to cry sometimes."
+# featuredQuote: "And yeah you really taught me to cry, that it is really okay to cry sometimes."
 authorNote: "This is written for someone who had been very close to my heart, I know she would not read it now, she has someone else closer to her heart now. Maybe she wouldn't even know that this message exists for her, but it feels good leaving the message in an open ocean and thinking that maybe she received it."
 tags:
   - Memoir
@@ -14,7 +14,7 @@ tags:
   - Unfiltered
 ---
 
-Today is October 17 2026, I am travelling from Kanpur to Varanasi in New Delhi Vande Bharat Express, coach number C14. Does it ring a bell?? Ohh you forgot so soon? It has been just about a year since that day. Okay, I will tell you but if we are going into the past, why don't we start from the very beginning.
+<!-- Today is October 17 2026, I am travelling from Kanpur to Varanasi in New Delhi Vande Bharat Express, coach number C14. Does it ring a bell?? Ohh you forgot so soon? It has been just about a year since that day. Okay, I will tell you but if we are going into the past, why don't we start from the very beginning.
 
 You remember na how our first meet was... Or shall I go more back? Hmm... that online class would be perfect to start. It was early January 2022, I joined an online class of a coaching center, I was recently admitted to. And it was a lecture on electricity. And me being a single guy, was it possible I would not look at what girls were there, definitely, all I could see were only names of people. And the only name I liked was you. Definitely I was a nerdy type guy too... I had to answer the questions first, no one came close to me in solving circuits, ohh, but there was one more voice answering the questions. I was still always first, but you maintained your second position. Ohh and then like every desperate guy, I just had to talk to you anyhow, and guess what, one day I got a text, and it was you... Ohh I was like damn, does she like me or something, she also wanted just a reason to talk to me? It was a doubt, but we talked about half an hour or so after that. And then, blaaaaankkk... no text from my side, none from yours, I wanted to talk, but over what?? Didn't wanna creep you out.
 
@@ -95,6 +95,5 @@ And I'd not say I never cried after that day, but I never cried for anyone else 
 
 Ohh and I am not upset with you... I know, last time, I was a bit upset for that birthday, you were mad at me for a day and I don't want to make you more mad... I am a very practical guy, never believed in god or miracles or multiple lives, just believe body is a combination of cells trying to survive for its DNA's survival, but honestly, somewhere inside me does wish that maybe in another life, we meet again, even if I knew that this was gonna happen, I would have chosen you... Again...
 
-> You taught me how to cry, and only you own my tears... Always...
-
----
+> You taught me how to cry, and only you own my tears... Always... -->
+This story was everything, I ever achieved in my entire life... Now that everything asked me to remove this as it was ashamed of being everything of a guy like me... I don't know how many days will I live, and maybe there is nothing more to achieve, this was all I ever deserved... so, no grand motivation to even continue live too... But hope must never die... I know it's a lie I keep telling myself, but hopefully even if a day before I die, maybe I achieve more of it!! 
