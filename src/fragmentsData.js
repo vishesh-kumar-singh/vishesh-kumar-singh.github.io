@@ -63,6 +63,20 @@ export const initialFragments = [
     tag: "स्याही",
     cardTheme: "midnight-ink",
     stamp: "शेर • ०४"
+  },
+  {
+    id: "for-that-smile",
+    lines: [
+      "For that smile, I wish I could bring down the world to her feet,",
+      "but I can't...",
+      "because that world of mine is holding onto someone else too tightly."
+    ],
+    location: "Kanpur",
+    time: "11:50 AM",
+    date: "30 Dec 2026",
+    tag: "Thoughts",
+    cardTheme: "rose-dust",
+    stamp: "Note • 05"
   }
 ];
 
